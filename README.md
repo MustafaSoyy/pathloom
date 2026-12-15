@@ -1,5 +1,7 @@
 # Pathloom
 
+**[Launch the interactive planner](https://mustafasoyy.github.io/pathloom/)** · [View test runs](https://github.com/MustafaSoyy/pathloom/actions)
+
 A critical path planner for release engineering. Change **Interface** from 4 to 7 days in the sample. The release moves from day 13 to day 15 because the first day of extra work consumes available slack. Set a baseline to compare another scenario.
 
 ## Try it locally
