@@ -1,0 +1,44 @@
+name: Usability feedback
+description: Tell us what worked or got in your way after trying the demo.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. Use sample data only and leave out names, contact details, private logs and customer information.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What did you try to do?
+      placeholder: Compare the release date after extending a task.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Were you able to finish?
+      options:
+        - Yes, without help
+        - Yes, after some trial and error
+        - No, I got stuck
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What worked well or got in your way?
+      description: Describe one step and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What one thing would you change?
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Where did you try it?
+      options:
+        - Phone
+        - Tablet
+        - Desktop or laptop
