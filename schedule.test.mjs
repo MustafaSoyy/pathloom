@@ -16,3 +16,8 @@ test('both equal paths are critical', () => {
 for (const input of ['', 'A,0', 'A,2.5', 'A,1,B', 'A,1\nA,2', 'A,2,B\nB,1,A']) {
   test('reject ' + JSON.stringify(input), () => assert.throws(() => schedule(input)))
 }
+
+test('report only the cycle and reject duplicate edges', () => {
+  assert.throws(() => schedule('C,1,A\nA,1,B\nB,1,A'), /Cycle: A → B → A/)
+  assert.throws(() => schedule('A,1\nB,2,A,A'), /repeated dependency/)
+})
