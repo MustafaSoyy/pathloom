@@ -7,6 +7,8 @@ export function schedule(source) {
     const [name, days, ...deps] = line.split(',').map(s => s.trim())
     if (!name || tasks.has(name)) throw Error('Missing or repeated name: ' + name)
     if (!/^[1-9]\d{0,3}$/.test(days)) throw Error(name + ' needs 1–9999 whole days.')
+    if (deps.includes('') || new Set(deps).size !== deps.length)
+      throw Error(name + ' has an empty or repeated dependency.')
     tasks.set(name, {name, days: Number(days), deps})
   }
 
@@ -15,7 +17,7 @@ export function schedule(source) {
   function visit(name) {
     const task = tasks.get(name)
     if (!task) throw Error('Unknown dependency: ' + name)
-    if (visiting.has(name)) throw Error('Cycle: ' + [...visiting, name].join(' → '))
+    if (visiting.has(name)) throw Error('Cycle: ' + [...visiting, name].slice([...visiting].indexOf(name)).join(' → '))
     if (task.end) return task.end
     visiting.add(name)
     task.start = Math.max(0, ...task.deps.map(visit))
