@@ -48,7 +48,7 @@ Release, 1, QA, Docs</textarea>
 <div class="stats" aria-live="polite"></div>
 <small>TIMELINE · ELAPSED DAYS</small>
 <p>Orange bars mark critical tasks. Slack is the delay a task can absorb without moving the finish.</p>
-<div id="chart"></div>
+<p id="chain" style="overflow-wrap:anywhere;font-weight:700" aria-live="polite"></p><div id="chart"></div>
 </section>
 </main>
 <script type="module">
@@ -61,11 +61,21 @@ let baseline = schedule(example).duration
 function render() {
   const chart = find('#chart')
   const stats = find('.stats')
+  find('#chain').textContent = ''
   chart.replaceChildren()
   stats.replaceChildren()
   find('#issue').textContent = ''
   try {
     const {duration, order} = schedule(plan.value)
+    // Backtrack through tight dependency edges, choosing the first tie.
+    const tasks = new Map(order.map(t => [t.name, t]))
+    const chain = []
+    let cursor = order.find(t => t.end === duration)
+    while (cursor) {
+      chain.push(cursor.name)
+      cursor = cursor.deps.map(name => tasks.get(name)).find(t => t.end === cursor.start)
+    }
+    find('#chain').textContent = 'One critical path · ' + chain.reverse().join(' → ')
     const delta = duration - baseline
     for (const [label, value] of [['Duration', duration+'d'], ['Critical tasks', order.filter(t => !t.slack).length], ['vs '+baseline+'d baseline', (delta > 0 ? '+' : '')+delta+'d']]) {
       const card = document.createElement('div')
